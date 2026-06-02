@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoT Sensor Charts (Two Locations)</title>
+  <style>body {
+  background-color: #f4f4f9;
+  margin: 2rem;
+  font-family: sans-serif;
+}
+
+.chart-container {
+  background: #fff;
+  border-radius: 8px;
+  width: 80%;
+  margin: 0 auto 30px;
+  padding: 20px;
+  box-shadow: 0 4px 6px #0000001a;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+}
+</style>
+</head>
+<body>
+  <h2>Monitoring Suhu (Temperature)</h2>
+  <div class="chart-container">
+    <canvas id="temperatureChart"></canvas>
+  </div>
+  
+  <h2>Monitoring Kelembapan (Humidity)</h2>
+  <div class="chart-container">
+    <canvas id="humidityChart"></canvas>
+  </div>
+  
+  <h2>Monitoring Tekanan (Pressure)</h2>
+  <div class="chart-container">
+    <canvas id="pressureChart"></canvas>
+  </div>
+
+  <script type="module" src="/UCP3.0f77c784.js"></script>
+
+
+</body></html>
