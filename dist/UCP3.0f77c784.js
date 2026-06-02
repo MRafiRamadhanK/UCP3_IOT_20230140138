@@ -721,21 +721,15 @@ var _dataJson = require("./data.json");
 var _dataJsonDefault = parcelHelpers.interopDefault(_dataJson);
 (function() {
     try {
-        // 2. Akses array data sensor yang bersarang di dalam JSON
         const sensorData = (0, _dataJsonDefault.default).datasensorreport[0].sensordata;
-        // 3. Pisahkan data berdasarkan sensor_id (Lokasi 1 dan Lokasi 2)
         const dataLokasi1 = sensorData.filter((row)=>row.sensor_id === "1");
         const dataLokasi2 = sensorData.filter((row)=>row.sensor_id === "2");
-        // 4. Siapkan Label Waktu (Kita gunakan waktu dari Lokasi 1 sebagai acuan sumbu X)
         const labels = dataLokasi1.map((row)=>{
-            // Perbaiki format tanggal dari JSON yang harinya hanya 1 digit (contoh: "2023-05-1T" -> "2023-05-01T")
             const fixedTimestamp = row.timestamp.replace(/-(\d)T/, '-0$1T');
             const date = new Date(fixedTimestamp);
-            // Mencegah munculnya NaN jika masih ada format yang tidak dikenali
             if (isNaN(date)) return row.timestamp;
             return `${date.getDate()}/${date.getMonth() + 1} ${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
         });
-        // --- CHART 1: TEMPERATURE (SUHU) ---
         new (0, _autoDefault.default)(document.getElementById('temperatureChart'), {
             type: 'line',
             data: {
@@ -763,7 +757,6 @@ var _dataJsonDefault = parcelHelpers.interopDefault(_dataJson);
                 responsive: true
             }
         });
-        // --- CHART 2: HUMIDITY (KELEMBAPAN) ---
         new (0, _autoDefault.default)(document.getElementById('humidityChart'), {
             type: 'line',
             data: {
@@ -791,7 +784,6 @@ var _dataJsonDefault = parcelHelpers.interopDefault(_dataJson);
                 responsive: true
             }
         });
-        // --- CHART 3: PRESSURE (TEKANAN) ---
         new (0, _autoDefault.default)(document.getElementById('pressureChart'), {
             type: 'line',
             data: {
